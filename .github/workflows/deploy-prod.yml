@@ -25,6 +25,8 @@ jobs:
             });
             if (!pr.data.merged) {
               core.setFailed('PR is not merged. Deploy aborted.');
+            } else if (pr.data.base.ref !== 'main') {
+              core.setFailed(`PR was merged into '${pr.data.base.ref}', not 'main'. Deploy aborted.`);
             }
 
       - name: React to comment
